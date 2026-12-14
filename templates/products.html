@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}Produk{% endblock %}
+{% block page_title %}Manajemen Produk{% endblock %}
+
+{% block content %}
+
+<!-- ============ FILTER BAR ============ -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small">Cari Produk</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-search"></i></span>
+          <input type="text" name="search" class="form-control"
+                 value="{{ search }}" placeholder="Nama atau brand...">
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small">Kategori</label>
+        <select name="category" class="form-select">
+          <option value="">Semua Kategori</option>
+          {% for c in categories %}
+            <option value="{{ c }}" {% if c == selected_category %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small">Urutkan</label>
+        <select name="sort" class="form-select">
+          <option value="name" {% if sort == 'name' %}selected{% endif %}>Nama (A-Z)</option>
+          <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Harga Terendah</option>
+          <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Harga Tertinggi</option>
+          <option value="brand" {% if sort == 'brand' %}selected{% endif %}>Brand</option>
+          <option value="category" {% if sort == 'category' %}selected{% endif %}>Kategori</option>
+          <option value="flash" {% if sort == 'flash' %}selected{% endif %}>Flash Sale</option>
+        </select>
+      </div>
+
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">
+          <i class="fas fa-filter"></i> Terapkan
+        </button>
+        <a href="{{ url_for('products.products_list') }}" class="btn btn-outline-secondary">
+          <i class="fas fa-redo"></i>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ACTION BAR ============ -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">
+    <i class="fas fa-box"></i> Daftar Produk
+    <span class="badge bg-secondary">{{ products|length }}</span>
+  </h5>
+  <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addModal">
+    <i class="fas fa-plus"></i> Tambah Produk
+  </button>
+</div>
+
+<!-- ============ PRODUCT GRID ============ -->
+{% if products %}
+<div class="row g-3">
+  {% for p in products %}
+  <div class="col-md-6 col-lg-4 col-xl-3">
+    <div class="card product-card shadow-sm h-100 border-0">
+
+      <!-- Image -->
+      <div class="position-relative" style="height: 180px; overflow: hidden; background: #f8f9fa;">
+        {% if p.image %}
+          <img src="{{ url_for('products.product_image', filename=p.image) }}"
+               class="w-100 h-100" style="object-fit: cover;" alt="{{ p.name }}">
+        {% else %}
+          <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+            <i class="fas fa-image fa-3x"></i>
+          </div>
+        {% endif %}
+
+        {% if p.flash_sale %}
+          <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+            <i class="fas fa-fire"></i> Flash Sale
+          </span>
+        {% endif %}
+
+        {% if p.discount and p.discount > 0 %}
+          <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">
+            -{{ p.discount }}%
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="card-body d-flex flex-column">
+        <h6 class="card-title mb-1" title="{{ p.name }}">{{ p.name }}</h6>
+        <small class="text-muted mb-2">
+          <i class="fas fa-tag"></i> {{ p.brand }} · {{ p.category }}
+        </small>
+
+        <div class="mt-auto">
+          {% if p.discount and p.discount > 0 %}
+            {% set final_price = p.price * (1 - p.discount / 100) %}
+            <small class="text-muted text-decoration-line-through d-block">
+              {{ p.price | rupiah }}
+            </small>
+            <h5 class="text-primary mb-1">{{ final_price | rupiah }}</h5>
+          {% else %}
+            <h5 class="text-primary mb-1">{{ p.price | rupiah }}</h5>
+          {% endif %}
+          <small class="text-muted">Stok: {{ p.stock }}</small>
+        </div>
+      </div>
+
+      <div class="card-footer bg-white border-top-0 d-flex gap-1">
+        <button class="btn btn-sm btn-outline-primary flex-grow-1"
+                onclick="addToCart('{{ p.id }}')">
+          <i class="fas fa-cart-plus"></i> Beli
+        </button>
+        <button class="btn btn-sm btn-outline-warning"
+                data-bs-toggle="modal" data-bs-target="#editModal{{ p.id }}">
+          <i class="fas fa-edit"></i>
+        </button>
+        <form method="POST" action="{{ url_for('products.delete_product', product_id=p.id) }}"
+              class="d-inline" onsubmit="return confirm('Hapus produk ini?')">
+          <button class="btn btn-sm btn-outline-danger">
+            <i class="fas fa-trash"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EDIT MODAL ============ -->
+  <div class="modal fade" id="editModal{{ p.id }}" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form method="POST"
+              action="{{ url_for('products.edit_product', product_id=p.id) }}"
+              enctype="multipart/form-data">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fas fa-edit"></i> Edit Produk</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nama Produk</label>
+                <input type="text" name="name" class="form-control" value="{{ p.name }}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Brand</label>
+                <input type="text" name="brand" class="form-control" value="{{ p.brand }}">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Kategori</label>
+                <input type="text" name="category" class="form-control" value="{{ p.category }}">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Harga (Rp)</label>
+                <input type="number" name="price" class="form-control" value="{{ p.price }}" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Diskon (%)</label>
+                <input type="number" name="discount" class="form-control"
+                       value="{{ p.discount }}" min="0" max="100">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Stok</label>
+                <input type="number" name="stock" class="form-control" value="{{ p.stock }}">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Flash Sale</label>
+                <div class="form-check form-switch mt-2">
+                  <input type="checkbox" name="flash_sale" class="form-check-input"
+                         {% if p.flash_sale %}checked{% endif %}>
+                  <label class="form-check-label">Ya</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Foto Produk (opsional)</label>
+                <input type="file" name="image" class="form-control" accept="image/*">
+                {% if p.image %}
+                  <small class="text-muted">Gambar saat ini: {{ p.image }}</small>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info text-center">
+  <i class="fas fa-info-circle"></i> Belum ada produk. Klik <strong>Tambah Produk</strong> untuk mulai.
+</div>
+{% endif %}
+
+<!-- ============ ADD MODAL ============ -->
+<div class="modal fade" id="addModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form method="POST" action="{{ url_for('products.add_product') }}"
+            enctype="multipart/form-data">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Tambah Produk</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nama Produk</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Brand</label>
+              <input type="text" name="brand" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Kategori</label>
+              <input type="text" name="category" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Harga (Rp)</label>
+              <input type="number" name="price" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Diskon (%)</label>
+              <input type="number" name="discount" class="form-control" value="0" min="0" max="100">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Stok</label>
+              <input type="number" name="stock" class="form-control" value="0">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Flash Sale</label>
+              <div class="form-check form-switch mt-2">
+                <input type="checkbox" name="flash_sale" class="form-check-input">
+                <label class="form-check-label">Ya</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Foto Produk</label>
+              <input type="file" name="image" class="form-control" accept="image/*">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

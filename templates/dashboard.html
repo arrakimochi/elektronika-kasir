@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+
+  <!-- Stat: Total Produk -->
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="text-muted mb-1">Total Produk</h6>
+            <h3 class="mb-0">{{ total_products }}</h3>
+          </div>
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="fas fa-box fa-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat: Total Transaksi -->
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="text-muted mb-1">Total Transaksi</h6>
+            <h3 class="mb-0">{{ total_transactions }}</h3>
+          </div>
+          <div class="bg-success bg-opacity-10 text-success rounded-3 p-3">
+            <i class="fas fa-receipt fa-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat: Total Pendapatan -->
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="text-muted mb-1">Pendapatan</h6>
+            <h5 class="mb-0">{{ total_revenue | rupiah }}</h5>
+          </div>
+          <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-3">
+            <i class="fas fa-money-bill-wave fa-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat: Flash Sale -->
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="text-muted mb-1">Flash Sale</h6>
+            <h3 class="mb-0">{{ flash_count }}</h3>
+          </div>
+          <div class="bg-danger bg-opacity-10 text-danger rounded-3 p-3">
+            <i class="fas fa-fire fa-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Chart: Pendapatan 7 Hari Terakhir -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="fas fa-chart-line text-primary"></i> Pendapatan 7 Hari Terakhir</h6>
+      </div>
+      <div class="card-body">
+        <canvas id="revenueChart" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart: Distribusi Kategori -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="fas fa-chart-pie text-primary"></i> Kategori Produk</h6>
+      </div>
+      <div class="card-body">
+        <canvas id="categoryChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== Chart Pendapatan =====
+  const revenueCtx = document.getElementById('revenueChart');
+  new Chart(revenueCtx, {
+    type: 'line',
+    data: {
+      labels: {{ chart_labels | tojson }},
+      datasets: [{
+        label: 'Pendapatan',
+        data: {{ chart_data | tojson }},
+        borderColor: '#4361ee',
+        backgroundColor: 'rgba(67, 97, 238, 0.12)',
+        tension: 0.35,
+        fill: true,
+        pointRadius: 4,
+        pointBackgroundColor: '#4361ee'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: v => 'Rp ' + v.toLocaleString('id-ID')
+          }
+        }
+      }
+    }
+  });
+
+  // ===== Chart Kategori =====
+  const catCtx = document.getElementById('categoryChart');
+  new Chart(catCtx, {
+    type: 'doughnut',
+    data: {
+      labels: {{ cat_labels | tojson }},
+      datasets: [{
+        data: {{ cat_data | tojson }},
+        backgroundColor: [
+          '#4361ee', '#4cc9f0', '#f72585', '#ffd166',
+          '#06d6a0', '#ef476f', '#118ab2', '#073b4c'
+        ]
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+      }
+    }
+  });
+</script>
+{% endblock %}

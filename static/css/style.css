@@ -1,0 +1,93 @@
+/* ===== Global ===== */
+body {
+  background: #f5f7fb;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  transition: margin-left 0.3s ease;
+  overflow-y: auto;
+}
+.sidebar.hidden { margin-left: -250px; }
+
+#wrapper > div:last-child {
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+  min-height: 100vh;
+}
+#wrapper.sidebar-hidden > div:last-child { margin-left: 0; }
+
+.sidebar .nav-link {
+  border-radius: 8px;
+  margin-bottom: 4px;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ===== Card ===== */
+.card { border-radius: 12px; }
+.stat-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+
+/* ===== Product Card ===== */
+.product-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+/* ===== Login Page ===== */
+.login-bg {
+  background: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+  min-height: 100vh;
+}
+
+/* ===== Chatbot ===== */
+.chatbot-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+.chatbot-toggle { width: 60px; height: 60px; box-shadow: 0 4px 14px rgba(0,0,0,0.25); font-size: 1.4rem; }
+.chatbot-window {
+  position: absolute; bottom: 75px; right: 0;
+  width: 320px; background: #fff;
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+}
+.chatbot-body { height: 300px; overflow-y: auto; background: #f8f9fa; }
+.chat-msg {
+  padding: 8px 12px; margin-bottom: 8px;
+  border-radius: 12px; max-width: 82%;
+  font-size: 0.9rem; word-wrap: break-word;
+}
+.chat-msg.bot { background: #e9ecef; color: #222; }
+.chat-msg.user { background: #4361ee; color: #fff; margin-left: auto; }
+
+/* ===== Invoice print ===== */
+@media print {
+  .sidebar, .navbar, .chatbot-container, .no-print { display: none !important; }
+  #wrapper > div:last-child { margin-left: 0 !important; }
+  body { background: #fff; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .sidebar { margin-left: -250px; }
+  .sidebar.show { margin-left: 0; }
+  #wrapper > div:last-child { margin-left: 0; }
+  .chatbot-window { width: 280px; }
+}
+
+/* ===== Dark Mode Adjustments ===== */
+[data-bs-theme="dark"] body { background: #121212; }
+[data-bs-theme="dark"] .navbar.bg-white,
+[data-bs-theme="dark"] .card-header.bg-white,
+[data-bs-theme="dark"] .card-footer.bg-white { background: #1e1e1e !important; }
+[data-bs-theme="dark"] .chatbot-window { background: #1e1e1e; }
+[data-bs-theme="dark"] .chatbot-body { background: #2a2a2a; }
+[data-bs-theme="dark"] .chat-msg.bot { background: #333; color: #eee; }

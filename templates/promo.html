@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Promo{% endblock %}
+{% block page_title %}Manajemen Promo{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+
+  <!-- ============ FORM TAMBAH ============ -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="fas fa-plus-circle"></i> Tambah Promo</h6>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('transactions.promo_add') }}">
+          <div class="mb-3">
+            <label class="form-label">Kode Promo</label>
+            <input type="text" name="code" class="form-control" required
+                   placeholder="Contoh: HEMAT10" style="text-transform: uppercase;">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Deskripsi</label>
+            <input type="text" name="description" class="form-control"
+                   placeholder="Diskon 10% semua produk">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tipe</label>
+            <select name="type" class="form-select" required>
+              <option value="percent">Persen (%)</option>
+              <option value="fixed">Nominal (Rp)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nilai</label>
+            <input type="number" name="value" class="form-control" required
+                   min="0" step="0.01" placeholder="10 atau 50000">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="fas fa-save"></i> Simpan Promo
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LIST PROMO ============ -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="fas fa-tags"></i> Daftar Promo ({{ promos|length }})</h6>
+      </div>
+      <div class="card-body p-0">
+        {% if promos %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Kode</th>
+                <th>Deskripsi</th>
+                <th>Tipe</th>
+                <th class="text-end">Nilai</th>
+                <th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in promos %}
+              <tr>
+                <td>
+                  <span class="badge bg-success fs-6">{{ p.code }}</span>
+                </td>
+                <td>{{ p.description }}</td>
+                <td>
+                  {% if p.type == 'percent' %}
+                    <span class="badge bg-info text-dark">Persen</span>
+                  {% else %}
+                    <span class="badge bg-primary">Nominal</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  {% if p.type == 'percent' %}
+                    {{ p.value }}%
+                  {% else %}
+                    {{ p.value | rupiah }}
+                  {% endif %}
+                </td>
+                <td class="text-center">
+                  <form method="POST"
+                        action="{{ url_for('transactions.promo_delete', pid=p.id) }}"
+                        onsubmit="return confirm('Hapus promo ini?')">
+                    <button class="btn btn-sm btn-outline-danger">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <i class="fas fa-tags fa-4x text-muted mb-3"></i>
+          <h5>Belum Ada Promo</h5>
+          <p class="text-muted">Tambahkan promo untuk menarik pelanggan.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

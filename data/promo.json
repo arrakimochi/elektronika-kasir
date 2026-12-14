@@ -1,0 +1,23 @@
+[
+  {
+    "id": "pr1",
+    "code": "HEMAT10",
+    "description": "Diskon 10% semua produk",
+    "type": "percent",
+    "value": 10
+  },
+  {
+    "id": "pr2",
+    "code": "FLAT50000",
+    "description": "Potongan Rp 50.000",
+    "type": "fixed",
+    "value": 50000
+  },
+  {
+    "id": "pr3",
+    "code": "NEWYEAR25",
+    "description": "Diskon 25% (maksimal)",
+    "type": "percent",
+    "value": 25
+  }
+]

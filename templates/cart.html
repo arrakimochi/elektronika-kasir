@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Keranjang{% endblock %}
+{% block page_title %}Keranjang Belanja{% endblock %}
+
+{% block content %}
+
+{% if cart_items %}
+<div class="row g-3">
+
+  <!-- ============ ITEM LIST ============ -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0"><i class="fas fa-shopping-cart"></i> Item ({{ cart_items|length }})</h6>
+        <button class="btn btn-sm btn-outline-danger" onclick="clearCart()">
+          <i class="fas fa-trash"></i> Kosongkan
+        </button>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Produk</th>
+                <th class="text-end">Harga</th>
+                <th class="text-center">Qty</th>
+                <th class="text-end">Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart_items %}
+              <tr>
+                <td>
+                  <strong>{{ item.product.name }}</strong><br>
+                  <small class="text-muted">{{ item.product.brand }}</small>
+                  {% if item.product.discount > 0 %}
+                    <span class="badge bg-warning text-dark ms-1">-{{ item.product.discount }}%</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  {% if item.product.discount > 0 %}
+                    <small class="text-muted text-decoration-line-through d-block">
+                      {{ item.product.price | rupiah }}
+                    </small>
+                  {% endif %}
+                  {{ item.final_price | rupiah }}
+                </td>
+                <td class="text-center">
+                  <div class="input-group input-group-sm" style="max-width: 120px; margin: auto;">
+                    <button class="btn btn-outline-secondary"
+                            onclick="updateQty('{{ item.product_id }}', {{ item.qty - 1 }})">−</button>
+                    <input type="number" class="form-control text-center"
+                           value="{{ item.qty }}" min="1"
+                           onchange="updateQty('{{ item.product_id }}', this.value)">
+                    <button class="btn btn-outline-secondary"
+                            onclick="updateQty('{{ item.product_id }}', {{ item.qty + 1 }})">+</button>
+                  </div>
+                </td>
+                <td class="text-end"><strong>{{ (item.final_price * item.qty) | rupiah }}</strong></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-danger"
+                          onclick="removeItem('{{ item.product_id }}')">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SUMMARY ============ -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm sticky-top" style="top: 80px;">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="fas fa-calculator"></i> Ringkasan</h6>
+      </div>
+      <div class="card-body">
+
+        <!-- Promo -->
+        <div class="mb-3">
+          <label class="form-label small">Kode Promo</label>
+          <form id="promoForm" class="input-group input-group-sm">
+            <input type="text" id="promoInput" class="form-control"
+                   value="{{ promo_code }}" placeholder="Contoh: HEMAT10">
+            <button class="btn btn-outline-primary" type="submit">Terapkan</button>
+          </form>
+          {% if promo_code %}
+            <small class="text-success"><i class="fas fa-check"></i> Promo aktif: {{ promo_code }}</small>
+          {% endif %}
+        </div>
+
+        <hr>
+
+        <!-- Rincian -->
+        <div class="d-flex justify-content-between mb-1">
+          <span>Subtotal</span>
+          <span>{{ subtotal | rupiah }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-1 text-danger">
+          <span>Diskon Produk</span>
+          <span>- {{ total_discount | rupiah }}</span>
+        </div>
+        {% if promo_discount > 0 %}
+        <div class="d-flex justify-content-between mb-1 text-danger">
+          <span>Promo</span>
+          <span>- {{ promo_discount | rupiah }}</span>
+        </div>
+        {% endif %}
+        <div class="d-flex justify-content-between mb-1">
+          <span>PPN 11%</span>
+          <span>{{ tax | rupiah }}</span>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between mb-3">
+          <strong>Grand Total</strong>
+          <strong class="text-primary fs-5">{{ grand_total | rupiah }}</strong>
+        </div>
+
+        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+          <i class="fas fa-credit-card"></i> Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="checkoutForm">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-credit-card"></i> Pembayaran</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Metode Pembayaran</label>
+            <select name="payment_method" id="paymentMethod" class="form-select" required>
+              <option value="">-- Pilih --</option>
+              <option value="cash">Tunai</option>
+              <option value="qris">QRIS</option>
+              <option value="transfer">Transfer</option>
+              <option value="debit">Debit</option>
+              <option value="credit">Kredit</option>
+              <option value="ovo">OVO</option>
+              <option value="dana">DANA</option>
+              <option value="gopay">GoPay</option>
+              <option value="shopeepay">ShopeePay</option>
+            </select>
+          </div>
+
+          <div class="mb-3 d-none" id="installmentBox">
+            <label class="form-label">Metode Cicilan</label>
+            <select name="installment" class="form-select">
+              <option value="3">3 bulan</option>
+              <option value="6">6 bulan</option>
+              <option value="12">12 bulan</option>
+              <option value="24">24 bulan</option>
+            </select>
+          </div>
+
+          <div class="mb-3 d-none" id="cashBox">
+            <label class="form-label">Uang Diterima (Rp)</label>
+            <input type="number" name="cash_given" class="form-control" min="0">
+            <small class="text-muted">Kosongkan jika bayar pas.</small>
+          </div>
+
+          <div class="alert alert-info mb-0">
+            <strong>Total Bayar:</strong> {{ grand_total | rupiah }}
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-check"></i> Bayar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% else %}
+<div class="text-center py-5">
+  <i class="fas fa-shopping-cart fa-4x text-muted mb-3"></i>
+  <h5>Keranjang Kosong</h5>
+  <p class="text-muted">Belum ada produk di keranjang.</p>
+  <a href="{{ url_for('products.products_list') }}" class="btn btn-primary">
+    <i class="fas fa-box"></i> Lihat Produk
+  </a>
+</div>
+{% endif %}
+
+{% endblock %}

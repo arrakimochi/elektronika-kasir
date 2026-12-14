@@ -1,0 +1,118 @@
+# =========================================================
+# .gitignore - Electronic Cashier
+# =========================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ---------- Virtual Environment ----------
+venv/
+env/
+ENV/
+.venv/
+env.bak/
+venv.bak/
+
+# ---------- Flask ----------
+instance/
+.webassets-cache
+*.log
+
+# ---------- Environment Variables ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Vercel ----------
+.vercel/
+.vercelignore
+
+# ---------- IDE / Editor ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# ---------- OS ----------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ---------- Testing / Cache ----------
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Node (jika nanti pakai) ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------- Upload Gambar Produk ----------
+# Default: gambar produk IKUT di-commit agar tampil di Vercel.
+# Uncomment baris di bawah jika TIDAK ingin gambar ikut ke Git:
+# static/images/*
+# !static/images/.gitkeep
+
+# ---------- Data JSON ----------
+# Default: data JSON IKUT di-commit (berisi produk contoh & promo).
+# Uncomment jika data bersifat sensitif / tidak boleh publik:
+# data/products.json
+# data/transactions.json
+# data/testimonials.json
+# data/promo.json
+
+# ---------- Backup & Temp ----------
+*.bak
+*.tmp
+*.tmp.*
+*.orig
+backup/
+temp/
+tmp/
+
+# ---------- Office / Dokumen ----------
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+~$*
+
+# ---------- PDF Export Local ----------
+exports/
+*.pdf
+!templates/*.pdf

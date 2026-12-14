@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Testimoni{% endblock %}
+{% block page_title %}Testimoni Pelanggan{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+
+  <!-- ============ FORM TAMBAH ============ -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm sticky-top" style="top: 80px;">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="fas fa-plus-circle"></i> Tambah Testimoni</h6>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('products.add_testimonial') }}">
+          <div class="mb-3">
+            <label class="form-label">Nama</label>
+            <input type="text" name="name" class="form-control" required placeholder="Nama Anda">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <select name="rating" class="form-select" required>
+              <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+              <option value="4">⭐⭐⭐⭐ (4)</option>
+              <option value="3">⭐⭐⭐ (3)</option>
+              <option value="2">⭐⭐ (2)</option>
+              <option value="1">⭐ (1)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Komentar</label>
+            <textarea name="comment" class="form-control" rows="4" required
+                      placeholder="Ceritakan pengalaman Anda..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="fas fa-paper-plane"></i> Kirim
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LIST TESTIMONI ============ -->
+  <div class="col-lg-8">
+    {% if testimonials %}
+      {% for t in testimonials %}
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h6 class="mb-1">
+                <i class="fas fa-user-circle text-primary"></i> {{ t.name }}
+              </h6>
+              <div class="mb-2">
+                {% for i in range(t.rating) %}
+                  <i class="fas fa-star text-warning"></i>
+                {% endfor %}
+                {% for i in range(5 - t.rating) %}
+                  <i class="far fa-star text-warning"></i>
+                {% endfor %}
+                <small class="text-muted ms-2">{{ t.date[:10] }}</small>
+              </div>
+            </div>
+            {% if session.get('logged_in') %}
+            <form method="POST"
+                  action="{{ url_for('products.delete_testimonial', tid=t.id) }}"
+                  onsubmit="return confirm('Hapus testimoni ini?')">
+              <button class="btn btn-sm btn-outline-danger">
+                <i class="fas fa-trash"></i>
+              </button>
+            </form>
+            {% endif %}
+          </div>
+          <p class="mb-0">{{ t.comment }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="text-center py-5">
+        <i class="fas fa-star fa-4x text-muted mb-3"></i>
+        <h5>Belum Ada Testimoni</h5>
+        <p class="text-muted">Jadilah yang pertama memberi testimoni!</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
