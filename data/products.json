@@ -1,0 +1,112 @@
+[
+  {
+    "id": "p1",
+    "name": "Samsung Galaxy S24 Ultra 5G",
+    "brand": "Samsung",
+    "category": "Smartphone",
+    "price": 19999000,
+    "discount": 10,
+    "stock": 15,
+    "flash_sale": true,
+    "image": "samsung_galaxy_s24_ultra.jpg"
+  },
+  {
+    "id": "p2",
+    "name": "Xiaomi Redmi Note 13 8GB",
+    "brand": "Xiaomi",
+    "category": "Smartphone",
+    "price": 2499000,
+    "discount": 5,
+    "stock": 20,
+    "flash_sale": false,
+    "image": "xiaomi_redmi_note_13.jpg"
+  },
+  {
+    "id": "p3",
+    "name": "Epson EcoTank L3250",
+    "brand": "Epson",
+    "category": "Printer",
+    "price": 2899000,
+    "discount": 0,
+    "stock": 10,
+    "flash_sale": false,
+    "image": "epson_ecotank_l3250.jpg"
+  },
+  {
+    "id": "p4",
+    "name": "Monitor LG 34U640B-B 34\" UltraWide",
+    "brand": "LG",
+    "category": "Monitor",
+    "price": 5499000,
+    "discount": 10,
+    "stock": 12,
+    "flash_sale": false,
+    "image": "lg_ultrawide_34.jpg"
+  },
+  {
+    "id": "p5",
+    "name": "Logitech MX Master 3S Performance",
+    "brand": "Logitech",
+    "category": "Aksesoris",
+    "price": 1499000,
+    "discount": 5,
+    "stock": 25,
+    "flash_sale": false,
+    "image": "logitech_mx_master_3s.jpg"
+  },
+  {
+    "id": "p6",
+    "name": "Logitech MX Keys S Keyboard",
+    "brand": "Logitech",
+    "category": "Aksesoris",
+    "price": 1399000,
+    "discount": 0,
+    "stock": 18,
+    "flash_sale": false,
+    "image": "logitech_mx_keys_s.jpg"
+  },
+  {
+    "id": "p7",
+    "name": "Sony WH-1000XM5 Wireless Headphone",
+    "brand": "Sony",
+    "category": "Audio",
+    "price": 4099000,
+    "discount": 5,
+    "stock": 11,
+    "flash_sale": true,
+    "image": "sony_wh1000xm5.jpg"
+  },
+  {
+    "id": "p8",
+    "name": "Lenovo ThinkPad X1 Carbon Gen 12",
+    "brand": "Lenovo",
+    "category": "Laptop",
+    "price": 22500000,
+    "discount": 0,
+    "stock": 7,
+    "flash_sale": false,
+    "image": "lenovo_thinkpad_x1_carbon.jpg"
+  },
+  {
+    "id": "p9",
+    "name": "MacBook Air M2",
+    "brand": "Apple",
+    "category": "Laptop",
+    "price": 16500000,
+    "discount": 0,
+    "stock": 9,
+    "flash_sale": false,
+    "image": "macbook_air_m2.jpg"
+  },
+  {
+    "id": "p10",
+    "name": "ASUS ROG Strix G16 (2024)",
+    "brand": "ASUS",
+    "category": "Laptop",
+    "price": 18500000,
+    "discount": 10,
+    "stock": 8,
+    "flash_sale": true,
+    "image": "asus_rog_strix_g16.jpg"
+  }
+]
