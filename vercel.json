@@ -1,11 +1,18 @@
 {
   "version": 2,
   "builds": [
-    {"src": "api/index.py", "use": "@vercel/python"},
-    {"src": "static/**", "use": "@vercel/static"}
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": "{data/**,static/**,templates/**}"
+      }
+    }
   ],
   "routes": [
-    {"src": "/static/(.*)", "dest": "/static/$1"},
-    {"src": "/(.*)", "dest": "api/index.py"}
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
   ]
 }
