@@ -8,7 +8,7 @@
     "discount": 10,
     "stock": 15,
     "flash_sale": true,
-    "image": "samsung_galaxy_s24_ultra.jpg"
+    "image": "samsung_galaxy_s24_ultra.jpeg"
   },
   {
     "id": "p2",
@@ -19,7 +19,7 @@
     "discount": 5,
     "stock": 20,
     "flash_sale": false,
-    "image": "xiaomi_redmi_note_13.jpg"
+    "image": "xiaomi_redmi_note_13.jpeg"
   },
   {
     "id": "p3",
@@ -30,7 +30,7 @@
     "discount": 0,
     "stock": 10,
     "flash_sale": false,
-    "image": "epson_ecotank_l3250.jpg"
+    "image": "epson_ecotank_l3250.jpeg"
   },
   {
     "id": "p4",
@@ -41,7 +41,7 @@
     "discount": 10,
     "stock": 12,
     "flash_sale": false,
-    "image": "lg_ultrawide_34.jpg"
+    "image": "lg_ultrawide_34.jpeg"
   },
   {
     "id": "p5",
@@ -52,7 +52,7 @@
     "discount": 5,
     "stock": 25,
     "flash_sale": false,
-    "image": "logitech_mx_master_3s.jpg"
+    "image": "logitech_mx_master_3s.jpeg"
   },
   {
     "id": "p6",
@@ -63,7 +63,7 @@
     "discount": 0,
     "stock": 18,
     "flash_sale": false,
-    "image": "logitech_mx_keys_s.jpg"
+    "image": "logitech_mx_keys_s.jpeg"
   },
   {
     "id": "p7",
@@ -74,7 +74,7 @@
     "discount": 5,
     "stock": 11,
     "flash_sale": true,
-    "image": "sony_wh1000xm5.jpg"
+    "image": "sony_wh1000xm5.jpeg"
   },
   {
     "id": "p8",
@@ -85,7 +85,7 @@
     "discount": 0,
     "stock": 7,
     "flash_sale": false,
-    "image": "lenovo_thinkpad_x1_carbon.jpg"
+    "image": "lenovo_thinkpad_x1_carbon.jpeg"
   },
   {
     "id": "p9",
@@ -96,7 +96,7 @@
     "discount": 0,
     "stock": 9,
     "flash_sale": false,
-    "image": "macbook_air_m2.jpg"
+    "image": "macbook_air_m2.jpeg"
   },
   {
     "id": "p10",
@@ -107,6 +107,6 @@
     "discount": 10,
     "stock": 8,
     "flash_sale": true,
-    "image": "asus_rog_strix_g16.jpg"
+    "image": "asus_rog_strix_g16.jpeg"
   }
 ]
