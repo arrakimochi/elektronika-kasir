@@ -52,7 +52,7 @@
     "discount": 5,
     "stock": 25,
     "flash_sale": false,
-    "image": "logitech_mx_master_3s.jpeg"
+    "image": "logitech_mx_masters_3s.jpeg"
   },
   {
     "id": "p6",
@@ -96,7 +96,7 @@
     "discount": 0,
     "stock": 9,
     "flash_sale": false,
-    "image": "macbook_air_m2.jpeg"
+    "image": "maccbook_air_m2.jpeg"
   },
   {
     "id": "p10",
